@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" as="image" type="image/webp" href="assets/me-880.webp" imagesrcset="assets/me-480.webp 480w, assets/me-880.webp 880w" imagesizes="(max-width: 820px) 76vw, 440px" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/me2-880.webp" imagesrcset="assets/me2-480.webp 480w, assets/me2-880.webp 880w" imagesizes="(max-width: 820px) 64vw, 400px" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
@@ -113,11 +113,11 @@ html.js .nav.hid{transform:translateY(-140%)}
 .nav{animation:drop .9s .1s var(--spring) both}
 @keyframes drop{from{opacity:0;translate:0 -24px}}
 .stage{grid-area:stage;position:relative;display:grid;place-items:center;isolation:isolate;padding-block:clamp(8px,2cqi,24px)}
-.portrait::before{content:"";position:absolute;z-index:-1;inset:4% 12% 18%;border-radius:50% 50% 42% 42%;background:radial-gradient(60% 55% at 50% 38%,rgba(226,132,58,.42),rgba(190,90,40,.16) 50%,transparent 75%);pointer-events:none;animation:beam 1.8s var(--spring) both}
+.portrait::before{content:"";position:absolute;z-index:-1;inset:4% 12% 18%;border-radius:50% 50% 42% 42%;background:radial-gradient(60% 55% at 50% 38%,rgba(226,132,58,.24),rgba(190,90,40,.08) 50%,transparent 75%);pointer-events:none;animation:beam 1.8s var(--spring) both}
 @keyframes beam{from{opacity:0}}
-.portrait{position:relative;isolation:isolate;inline-size:min(100%,480px);will-change:transform;animation:rise 1.2s .1s var(--spring) both}
-.portrait img{inline-size:100%;block-size:auto;aspect-ratio:2048/1889;object-fit:cover}
-@container site (width < 820px){.portrait{inline-size:min(76%,340px)}}
+.portrait{position:relative;isolation:isolate;inline-size:min(100%,400px);will-change:transform;animation:rise 1.2s .1s var(--spring) both}
+.portrait img{inline-size:100%;block-size:auto;aspect-ratio:2048/1964;object-fit:cover}
+@container site (width < 820px){.portrait{inline-size:min(64%,290px)}}
 @keyframes rise{from{opacity:0;translate:0 40px;scale:.94}}
 
 /* highlights */
@@ -251,7 +251,7 @@ html.rvx .rv,html.rvx .rvg>*,html.rvx .rv mark,html.rvx .shots .plate{opacity:1!
    <div class="acts"><a class="btn pri" href="#work">See my work</a><a class="btn sec" href="#contact">Get in touch</a></div>
   </div>
   <div class="stage">
-   <div class="portrait"><picture><source type="image/webp" srcset="assets/me-480.webp 480w, assets/me-880.webp 880w" sizes="(max-width: 820px) 76vw, 440px"><img src="assets/me-880.png" srcset="assets/me-480.png 480w, assets/me-880.png 880w" sizes="(max-width: 820px) 76vw, 440px" width="880" height="812" alt="Portrait of Khaled Mohammed" fetchpriority="high" decoding="async"></picture></div>
+   <div class="portrait"><picture><source type="image/webp" srcset="assets/me2-480.webp 480w, assets/me2-880.webp 880w" sizes="(max-width: 820px) 64vw, 400px"><img src="assets/me2-880.png" srcset="assets/me2-480.png 480w, assets/me2-880.png 880w" sizes="(max-width: 820px) 64vw, 400px" width="880" height="844" alt="Portrait of Khaled Mohammed" fetchpriority="high" decoding="async"></picture></div>
   </div>
  </section>
 
