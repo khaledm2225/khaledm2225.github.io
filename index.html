@@ -120,7 +120,7 @@ html.js .nav.hid{transform:translateY(-140%)}
 @container site (width < 820px){.portrait{inline-size:min(64%,290px)}}
 /* full-bleed cinematic hero photo */
 .hero{isolation:isolate}
-.stage{position:absolute;inset:0;z-index:-1;display:block;padding:0;pointer-events:none;overflow:hidden}
+.stage{grid-area:auto;position:absolute;inset:0;z-index:-1;display:block;padding:0;pointer-events:none;overflow:hidden}
 .portrait{position:absolute;inset:0;inline-size:100%;animation:fadein 1.8s var(--spring) both}
 .portrait::before{content:none}
 .portrait picture,.portrait img{display:block;inline-size:100%;block-size:100%}
@@ -128,7 +128,7 @@ html.js .nav.hid{transform:translateY(-140%)}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(8,8,10,.82) 28%,rgba(8,8,10,.3) 50%,transparent 66%),linear-gradient(0deg,var(--bg) 0%,transparent 26%),linear-gradient(180deg,rgba(8,8,10,.55) 0%,transparent 16%)}
 @keyframes fadein{from{opacity:0;scale:1.06}}
 @container site (width < 820px){
-.stage{position:relative;inset:auto;z-index:0;margin:calc(-84px - env(safe-area-inset-top)) calc(-1 * var(--gut)) -22%;aspect-ratio:4/5}
+.stage{grid-area:stage;position:relative;inset:auto;z-index:0;margin:calc(-84px - env(safe-area-inset-top)) calc(-1 * var(--gut)) -22%;aspect-ratio:4/5}
 .portrait{inline-size:100%}
 .portrait img{object-position:70% 30%}
 .stage::after{background:linear-gradient(0deg,var(--bg) 3%,rgba(8,8,10,.55) 24%,transparent 46%),linear-gradient(180deg,rgba(8,8,10,.5) 0%,transparent 18%)}
