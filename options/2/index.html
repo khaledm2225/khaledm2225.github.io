@@ -250,8 +250,8 @@ html.rvx .rv,html.rvx .rvg>*,html.rvx .rv mark,html.rvx .shots .plate{opacity:1!
 @media print{body::before,body::after,.nav,.hl-ctl,.stage{display:none}body{background:#fff;color:#000}}
 
 /* poster hero option: the picture carries the headline, site text sits under it */
-.hero.poster{display:block;min-block-size:auto;padding-block-start:calc(88px + env(safe-area-inset-top))}
-.poster .stage{grid-area:auto;position:relative;inset:auto;z-index:0;display:block;aspect-ratio:1672/941;margin:0 0 clamp(28px,4cqi,52px);border-radius:var(--r);overflow:hidden;box-shadow:0 40px 90px -40px #000,inset 0 0 0 1px rgba(255,255,255,.06)}
+.hero.poster{display:flex;flex-direction:column;min-block-size:auto;padding-block-start:calc(88px + env(safe-area-inset-top))}
+.poster .stage{order:-1;flex:none;grid-area:auto;position:relative;inset:auto;z-index:0;display:block;aspect-ratio:1672/941;margin:0 0 clamp(28px,4cqi,52px);border-radius:var(--r);overflow:hidden;box-shadow:0 40px 90px -40px #000,inset 0 0 0 1px rgba(255,255,255,.06)}
 .poster .stage::after{background:linear-gradient(0deg,rgba(8,8,10,.35) 0%,transparent 22%)}
 .poster .portrait img{object-position:50% 50%}
 .poster .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"eb eb" "h1 st" "tag ac";column-gap:clamp(24px,4cqi,64px);row-gap:clamp(12px,1.6cqi,18px);align-items:end}
