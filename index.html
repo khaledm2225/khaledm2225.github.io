@@ -143,7 +143,7 @@ html.js .nav.hid{transform:translateY(-140%)}
 .ch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4cqi,64px);align-items:center;padding:clamp(32px,6cqi,88px) var(--gut)}
 .ch+.ch{border-block-start:1px solid var(--line)}
 @container site (width < 820px){.ch{grid-template-columns:minmax(0,1fr)}}
-.shots{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:3%;padding-block:clamp(20px,4cqi,48px) clamp(90px,10cqi,104px);isolation:isolate}
+.shots{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:3%;padding-block:clamp(20px,4cqi,48px) clamp(24px,4cqi,40px);isolation:isolate;flex-wrap:wrap}
 .shots .blur{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:.5;border-radius:40px;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
 .shots img{inline-size:32%;max-inline-size:280px;box-shadow:0 40px 70px -30px #000}
 .shots picture:nth-of-type(1) img{margin-block-start:8%}
@@ -151,11 +151,11 @@ html.js .nav.hid{transform:translateY(-140%)}
 .shots picture:nth-of-type(3) img{margin-block-start:12%}
 .plate.gl{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,22,.82)}
 .plate{position:absolute;z-index:3;inset-inline-start:4%;inset-block-end:0;max-inline-size:92%;display:flex;gap:12px;align-items:center;padding:10px 18px 10px 10px;border-radius:16px}
-.plates{position:absolute;z-index:3;inset-inline-start:4%;inset-block-end:0;max-inline-size:92%;display:flex;flex-wrap:nowrap;gap:10px}
-.plates .plate{position:static;max-inline-size:none;flex:0 1 auto;min-inline-size:0}
+.plates{position:relative;z-index:3;flex:0 0 100%;display:flex;justify-content:center;gap:12px;margin-block-start:clamp(18px,3cqi,30px)}
+.plates .plate{position:static;max-inline-size:310px;flex:1 1 0;min-inline-size:0}
 .plates .plate>div{min-inline-size:0}
 html.js .shots .plates .plate:nth-child(2){transition-delay:.6s}
-@container site (width < 720px){.shots{padding-block-end:150px}.plates{flex-direction:column;align-items:flex-start;gap:8px}}
+@container site (width < 720px){.plates{flex-direction:column;align-items:center;gap:8px}.plates .plate{inline-size:100%}}
 .plate img{inline-size:44px;block-size:44px;flex:none;border-radius:11px}
 .plate b{display:block;font:600 17px/1.25 var(--display);color:#fff}
 .plate span{font:400 14px/1.3 var(--sans);color:#ecebe8}
