@@ -354,7 +354,7 @@ if(!RM.matches){const dds=[...document.querySelectorAll('.hstats dd')].map(d=>({
  const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-p,3);dds.forEach(o=>{o.d.textContent=Math.round(o.n*e)});if(p<1)requestAnimationFrame(step)};dds.forEach(o=>o.d.textContent='0');requestAnimationFrame(step)}
 /* hero fade and chapter parallax: positions measured once, then only transforms and opacity per frame */
 const hero=document.getElementById('top'),intro=hero.querySelector('.intro'),por=hero.querySelector('.portrait'),nav=document.getElementById('nav');
-const SP=[-20,-40,-10],shots=[...document.querySelectorAll('.shots')].map(s=>({s,imgs:[...s.querySelectorAll('img')]}));
+const SP=[-20,-40,-10],shots=[...document.querySelectorAll('.shots')].map(s=>({s,imgs:[...s.querySelectorAll('img.shot')]}));
 let raf=0,lastY=scrollY,navHid=false,heroH=1,geo=[];
 function measure(){heroH=hero.offsetHeight||1;const y=scrollY;geo=shots.map(o=>{let t=0;for(let e=o.s;e;e=e.offsetParent)t+=e.offsetTop;return{o,top:t,h:o.s.offsetHeight}})}
 function frame(){raf=0;const y=scrollY,vh=innerHeight;
