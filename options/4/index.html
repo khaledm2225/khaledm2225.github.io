@@ -195,13 +195,15 @@ html.js .plates .plate:nth-child(2){transition-delay:.6s}
 .exp li:last-child{border-block-end:1px solid #232326}
 .exp b{font:600 clamp(18px,1.4cqi + 6px,22px)/1.3 var(--display);color:#fff}
 .exp time{font:400 14px/1.6 var(--mono);color:var(--ink3);white-space:nowrap}
-.exp p{grid-column:1/-1;font:400 16px/1.55 var(--sans);color:var(--ink2)}
+.exp li p{grid-column:1/-1;font:400 16px/1.55 var(--sans);color:var(--ink2)}
 @container site (width < 520px){.exp li{grid-template-columns:minmax(0,1fr)}}
 
 /* stack */
 .stack{padding:var(--sec) var(--gut);border-block-start:1px solid var(--line)}
 .stack .h2{margin-block:8px clamp(24px,3cqi,40px)}
-.stack dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px clamp(16px,3cqi,40px)}
+.stack dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(16px,3cqi,40px)}
+@container site (width >= 1200px){.stack dl{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container site (width < 600px){.stack dl{grid-template-columns:minmax(0,1fr)}}
 .stack dt{margin-block-end:6px;font:500 14px var(--mono);color:var(--ink3)}
 .stack dd{font:400 16px/1.55 var(--sans);color:var(--ink2)}
 
