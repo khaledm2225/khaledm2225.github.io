@@ -128,6 +128,11 @@ html.js .nav.hid{transform:translateY(-140%)}
 .portrait img{object-fit:cover;object-position:72% 32%;aspect-ratio:auto}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(8,8,10,.82) 28%,rgba(8,8,10,.3) 50%,transparent 66%),linear-gradient(0deg,var(--bg) 0%,transparent 26%),linear-gradient(180deg,rgba(8,8,10,.55) 0%,transparent 16%)}
 @keyframes fadein{from{opacity:0;scale:1.06}}
+/* hero photo set back: smaller, softer, so the name leads */
+.portrait picture,.portrait .px{scale:var(--ps,.78);transform-origin:var(--po,100% 46%)}
+.stage{--pop:.82}
+.portrait{opacity:var(--pop)}
+@container site (width < 820px){.stage{--pop:.85}.portrait picture,.portrait .px{--ps:.8;--po:62% 20%}.portrait{-webkit-mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%);mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%)}}
 /* pixel reveal on the hero photo */
 .portrait .px{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;transition:opacity .25s ease}
 .portrait .px.done{opacity:0}
