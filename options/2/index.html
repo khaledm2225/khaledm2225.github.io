@@ -442,8 +442,9 @@ function fin(i){return n>1?180-180*i/(n-1):90}
 function place(ms){var g=geo();if(!g)return false;var done=true,rx=1.8*g.r,ry=(innerWidth<820?1.45:1.65)*g.r;
  var t=rm?1e9:ms-T0,p1=Math.min(1,Math.max(0,t/E)),p2=Math.min(1,Math.max(0,(t-E)/D));if(p2<1)done=false;
  var k1=1-Math.pow(1-p1,3),k2=p2<.5?4*p2*p2*p2:1-Math.pow(-2*p2+2,3)/2;
- for(var i=0;i<n;i++){var e=tk[i],a=(180+(fin(i)-180)*k2)*R,rr=.35+.65*k1,
-  x=g.x+rx*rr*Math.cos(a),y=g.y-.15*g.r-ry*rr*Math.sin(a),o=k1,c=.6+.4*k1;
+ var cy0=g.y-.15*g.r,by=g.y+1.35*g.r,ccy=by+(cy0-by)*k2;
+ for(var i=0;i<n;i++){var e=tk[i],a=(fin(i)-180*(1-k2))*R,rr=k2,
+  x=g.x+rx*rr*Math.cos(a),y=ccy-ry*rr*Math.sin(a),o=k1,c=.45+.15*k1+.4*k2;
   var W=st.clientWidth,h=sz[i][0]/2+10;x=Math.min(Math.max(x,h),W-h);e.style.opacity=o.toFixed(3);e.style.transform='translate('+(x-sz[i][0]/2).toFixed(1)+'px,'+(y-sz[i][1]/2).toFixed(1)+'px) scale('+c.toFixed(3)+')'}
  return done}
 function run(ms){if(!T0)T0=ms;if(!place(ms))requestAnimationFrame(run)}
