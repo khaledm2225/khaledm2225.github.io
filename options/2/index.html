@@ -145,7 +145,7 @@ html.js .nav.hid{transform:translateY(-140%)}
 /* pixel reveal on the hero photo */
 .portrait .px{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;transition:opacity .25s ease}
 .portrait .px.done{opacity:0}
-.portrait.fg{z-index:2;opacity:0;animation:none;transition:opacity .35s ease}.portrait.fg.on{opacity:1}.portrait.fg::before{content:none}.portrait.fg img{filter:brightness(var(--pop,.82))}
+.portrait.fg{z-index:2;opacity:1}.portrait.fg .px{filter:brightness(var(--pop,.82))}.portrait.fg::before{content:none}.portrait.fg img{filter:brightness(var(--pop,.82))}
 @container site (width < 820px){.portrait.fg{-webkit-mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%),linear-gradient(0deg,transparent 0,transparent 26%,#000 48%);-webkit-mask-composite:source-in;mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%),linear-gradient(0deg,transparent 0,transparent 26%,#000 48%);mask-composite:intersect}}
 @media print{.portrait .px,.portrait.fg{display:none}}
 
@@ -422,7 +422,7 @@ measure();frame();
 var img=por.querySelector('img'),cv=document.createElement('canvas'),ctx=cv.getContext('2d'),sm=document.createElement('canvas'),sx=sm.getContext('2d');
 cv.className='px';cv.setAttribute('aria-hidden','true');
 function go(){var W=por.offsetWidth,H=por.offsetHeight;if(!W||!H||!img.naturalWidth)return;
- por.appendChild(cv);cv.width=W;cv.height=H;
+ (fg||por).appendChild(cv);cv.width=W;cv.height=H;
  var iw=img.naturalWidth,ih=img.naturalHeight,sc=Math.max(W/iw,H/ih),dw=iw*sc,dh=ih*sc,op=getComputedStyle(img).objectPosition.split(' ').map(function(v){return parseFloat(v)/100}),
  ox=(W-dw)*(isNaN(op[0])?.5:op[0]),oy=(H-dh)*(isNaN(op[1])?.5:op[1]),steps=[48,28,16,8,4],t0=0,D=500;
  function draw(b){var w=Math.ceil(W/b),h=Math.ceil(H/b);sm.width=w;sm.height=h;sx.drawImage(img,ox/b,oy/b,dw/b,dh/b);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,W,H);ctx.drawImage(sm,0,0,w,h,0,0,w*b,h*b)}
@@ -452,7 +452,7 @@ function place(ms){var g=geo();if(!g)return false;var done=true,rx=1.8*g.r,ry=(i
 function run(ms){if(!T0)T0=ms;if(!place(ms))requestAnimationFrame(run)}
 function start(){measure();ob.classList.add('on');addEventListener('resize',function(){measure();place(1e12)});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
- if(rm)place(0);else setTimeout(function(){requestAnimationFrame(run)},900)}
+ if(rm)place(0);else requestAnimationFrame(run)}
 if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start,{once:true})})();
 </script>
 <nav class="optbar" aria-label="Hero options"><span>Option</span><a href="../1/" aria-label="Option 1: iOS Developer">1</a><a href="../2/" aria-current="page" aria-label="Option 2: Dev to Founder">2</a><a href="../3/" aria-label="Option 3: Solo Founder">3</a><a href="../4/" aria-label="Option 4: Road to $100K">4</a></nav>
