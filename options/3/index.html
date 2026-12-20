@@ -126,7 +126,7 @@ html.js .nav.hid{transform:translateY(-140%)}
 .portrait::before{content:none}
 .portrait picture,.portrait img{display:block;inline-size:100%;block-size:100%}
 .portrait img{object-fit:cover;object-position:72% 32%;aspect-ratio:auto}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(8,8,10,.82) 28%,rgba(8,8,10,.3) 50%,transparent 66%),linear-gradient(0deg,var(--bg) 0%,transparent 26%),linear-gradient(180deg,rgba(8,8,10,.55) 0%,transparent 16%)}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(8,8,10,.35) 40%,transparent 62%)}
 @keyframes fadein{from{opacity:0;scale:1.06}}
 /* hero photo set back: smaller, softer, so the name leads */
 .portrait picture,.portrait .px{scale:var(--ps,.64);transform-origin:var(--po,88% 44%)}
@@ -137,10 +137,10 @@ html.js .nav.hid{transform:translateY(-140%)}
 .portrait picture,.portrait .px{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 22%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 22%,#000 86%,transparent 100%);mask-composite:intersect}
 .orbit{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s ease}
 .orbit.on{opacity:1}
-.orbit .tk{position:absolute;left:0;top:0;display:grid;place-items:center;inline-size:58px;block-size:58px;border-radius:17px;background:rgba(16,16,20,.72);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;will-change:transform,opacity}
-.orbit .tk img{display:block;inline-size:40px;block-size:40px}
-.orbit .tk.tile img{inline-size:34px;block-size:34px;border-radius:8px}
-@container site (width < 820px){.orbit .tk{inline-size:46px;block-size:46px;border-radius:14px}.orbit .tk img{inline-size:32px;block-size:32px}.orbit .tk.tile img{inline-size:27px;block-size:27px;border-radius:6.5px}}
+.orbit .tk{position:absolute;left:0;top:0;display:grid;place-items:center;--c:clamp(42px,4cqi,58px);inline-size:var(--c);block-size:var(--c);border-radius:calc(var(--c)*.29);background:rgba(16,16,20,.72);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;will-change:transform,opacity}
+.orbit .tk img{display:block;inline-size:69%;block-size:69%}
+.orbit .tk.tile img{inline-size:59%;block-size:59%;border-radius:22%}
+@container site (width < 820px){.orbit .tk{--c:clamp(36px,10cqi,46px)}}
 @media print{.orbit{display:none}}
 /* pixel reveal on the hero photo */
 .portrait .px{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;transition:opacity .25s ease}
@@ -314,7 +314,7 @@ html.rvx .rv,html.rvx .rvg>*,html.rvx .rv mark,html.rvx .plates .plate{opacity:1
    <div class="acts"><a class="btn pri" href="#work">See my work</a><a class="btn sec" href="#contact">Get in touch</a></div>
   </div>
   <div class="stage">
-   <div class="portrait"><picture><source type="image/webp" srcset="../../assets/opt-solo-1200.webp 1200w, ../../assets/opt-solo-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw"><img src="../../assets/opt-solo-2424.jpg" srcset="../../assets/opt-solo-1200.jpg 1200w, ../../assets/opt-solo-2424.jpg 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="Khaled Mohammed, Solo Founder" fetchpriority="high" decoding="async"></picture></div><div class="orbit" aria-hidden="true"><i class="tk"><img src="../../assets/logo-xcode.png" alt="" width="192" height="192" decoding="async"></i><i class="tk"><img src="../../assets/logo-swiftui.png" alt="" width="192" height="192" decoding="async"></i><i class="tk tile"><img src="../../assets/logo-flutter.png" alt="" width="400" height="400" decoding="async"></i><i class="tk tile"><img src="../../assets/logo-firebase.png" alt="" width="400" height="400" decoding="async"></i><i class="tk tile"><img src="../../assets/logo-github.png" alt="" width="400" height="400" decoding="async"></i></div>
+   <div class="portrait"><picture><source type="image/webp" srcset="../../assets/opt-solo-1200.webp 1200w, ../../assets/opt-solo-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw"><img src="../../assets/opt-solo-2424.jpg" srcset="../../assets/opt-solo-1200.jpg 1200w, ../../assets/opt-solo-2424.jpg 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="Khaled Mohammed, Solo Founder" fetchpriority="high" decoding="async"></picture></div><div class="orbit" aria-hidden="true"><i class="tk"><img src="../../assets/logo-xcode.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk"><img src="../../assets/logo-swiftui.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk tile"><img src="../../assets/logo-flutter.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk tile"><img src="../../assets/logo-firebase.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk tile"><img src="../../assets/logo-github.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i></div>
   </div>
  </section>
 
