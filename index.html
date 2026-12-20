@@ -130,12 +130,12 @@ html.js .nav.hid{transform:translateY(-140%)}
 /* pixel reveal and Apple-colour aura on the hero photo */
 .portrait .px{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;transition:opacity .6s ease}
 .portrait .px.done{opacity:0}
-.aura{position:absolute;left:var(--ax,66%);top:var(--ay,44%);inline-size:var(--as,min(44vw,640px));aspect-ratio:1;translate:-50% -50%;pointer-events:none;mix-blend-mode:screen;opacity:.6;-webkit-mask:radial-gradient(closest-side,transparent 50%,#000 64%,#000 74%,transparent 100%);mask:radial-gradient(closest-side,transparent 50%,#000 64%,#000 74%,transparent 100%);animation:aurain 1.6s .8s var(--spring) both}
-.aura i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#0894ff,#c959dd,#ff2e54,#ff9004,#0894ff);filter:blur(34px);animation:auraspin 10s linear infinite,aurabreathe 4s ease-in-out infinite alternate}
+.aura{position:absolute;left:var(--ax,66%);top:var(--ay,45%);inline-size:var(--as,min(54vw,780px));aspect-ratio:1;translate:-50% -50%;pointer-events:none;mix-blend-mode:screen;opacity:.7;-webkit-mask:linear-gradient(180deg,#000 40%,transparent 66%);mask:linear-gradient(180deg,#000 40%,transparent 66%);animation:aurain 1.6s .8s var(--spring) both}
+.aura i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#0894ff,#c959dd,#ff2e54,#ff9004,#0894ff);filter:blur(30px);-webkit-mask:radial-gradient(closest-side,transparent 58%,#000 68%,#000 78%,transparent 96%);mask:radial-gradient(closest-side,transparent 58%,#000 68%,#000 78%,transparent 96%);animation:auraspin 10s linear infinite,aurabreathe 4s ease-in-out infinite alternate}
 @keyframes auraspin{to{rotate:360deg}}
 @keyframes aurabreathe{from{opacity:.65;scale:.96}to{opacity:1;scale:1.04}}
 @keyframes aurain{from{opacity:0;scale:.8}}
-@container site (width < 820px){.aura{--ax:60%;--ay:45%;--as:92%}}
+@container site (width < 820px){.aura{--ax:58%;--ay:42%;--as:104%}}
 @media print{.aura,.portrait .px{display:none}}
 
 @container site (width < 820px){
