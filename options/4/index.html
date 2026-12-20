@@ -128,16 +128,10 @@ html.js .nav.hid{transform:translateY(-140%)}
 .portrait img{object-fit:cover;object-position:72% 32%;aspect-ratio:auto}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(8,8,10,.82) 28%,rgba(8,8,10,.3) 50%,transparent 66%),linear-gradient(0deg,var(--bg) 0%,transparent 26%),linear-gradient(180deg,rgba(8,8,10,.55) 0%,transparent 16%)}
 @keyframes fadein{from{opacity:0;scale:1.06}}
-/* pixel reveal and Apple-colour aura on the hero photo */
+/* pixel reveal on the hero photo */
 .portrait .px{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;transition:opacity .6s ease}
 .portrait .px.done{opacity:0}
-.aura{position:absolute;left:var(--ax,66%);top:var(--ay,45%);inline-size:var(--as,min(54vw,780px));aspect-ratio:1;translate:-50% -50%;pointer-events:none;mix-blend-mode:screen;opacity:.7;-webkit-mask:linear-gradient(180deg,#000 40%,transparent 66%);mask:linear-gradient(180deg,#000 40%,transparent 66%);animation:aurain 1.6s .8s var(--spring) both}
-.aura i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#0894ff,#c959dd,#ff2e54,#ff9004,#0894ff);filter:blur(30px);-webkit-mask:radial-gradient(closest-side,transparent 58%,#000 68%,#000 78%,transparent 96%);mask:radial-gradient(closest-side,transparent 58%,#000 68%,#000 78%,transparent 96%);animation:auraspin 10s linear infinite,aurabreathe 4s ease-in-out infinite alternate}
-@keyframes auraspin{to{rotate:360deg}}
-@keyframes aurabreathe{from{opacity:.65;scale:.96}to{opacity:1;scale:1.04}}
-@keyframes aurain{from{opacity:0;scale:.8}}
-@container site (width < 820px){.aura{--ax:58%;--ay:42%;--as:104%}}
-@media print{.aura,.portrait .px{display:none}}
+@media print{.portrait .px{display:none}}
 
 @container site (width < 820px){
 .stage{grid-area:stage;position:relative;inset:auto;z-index:0;margin:calc(-84px - env(safe-area-inset-top)) calc(-1 * var(--gut)) -22%;aspect-ratio:4/5}
@@ -295,7 +289,6 @@ html.rvx .rv,html.rvx .rvg>*,html.rvx .rv mark,html.rvx .plates .plate{opacity:1
   </div>
   <div class="stage">
    <div class="portrait"><picture><source type="image/webp" srcset="../../assets/opt-road-1200.webp 1200w, ../../assets/opt-road-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw"><img src="../../assets/opt-road-2424.jpg" srcset="../../assets/opt-road-1200.jpg 1200w, ../../assets/opt-road-2424.jpg 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="Khaled Mohammed, Road to $100K" fetchpriority="high" decoding="async"></picture></div>
-   <div class="aura" aria-hidden="true"><i></i></div>
   </div>
  </section>
 
