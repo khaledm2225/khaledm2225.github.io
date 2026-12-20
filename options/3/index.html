@@ -145,7 +145,9 @@ html.js .nav.hid{transform:translateY(-140%)}
 /* pixel reveal on the hero photo */
 .portrait .px{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;transition:opacity .25s ease}
 .portrait .px.done{opacity:0}
-@media print{.portrait .px{display:none}}
+.portrait.fg{z-index:2;opacity:0;animation:none;transition:opacity .35s ease}.portrait.fg.on{opacity:1}.portrait.fg::before{content:none}.portrait.fg img{filter:brightness(var(--pop,.82))}
+@container site (width < 820px){.portrait.fg{-webkit-mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%),linear-gradient(0deg,transparent 0,transparent 26%,#000 48%);-webkit-mask-composite:source-in;mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%),linear-gradient(0deg,transparent 0,transparent 26%,#000 48%);mask-composite:intersect}}
+@media print{.portrait .px,.portrait.fg{display:none}}
 
 @container site (width < 820px){
 .stage{grid-area:stage;position:relative;inset:auto;z-index:0;margin:calc(-84px - env(safe-area-inset-top)) calc(-1 * var(--gut)) -22%;aspect-ratio:1/1}
@@ -314,7 +316,7 @@ html.rvx .rv,html.rvx .rvg>*,html.rvx .rv mark,html.rvx .plates .plate{opacity:1
    <div class="acts"><a class="btn pri" href="#work">See my work</a><a class="btn sec" href="#contact">Get in touch</a></div>
   </div>
   <div class="stage">
-   <div class="portrait"><picture><source type="image/webp" srcset="../../assets/opt-solo-1200.webp 1200w, ../../assets/opt-solo-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw"><img src="../../assets/opt-solo-2424.jpg" srcset="../../assets/opt-solo-1200.jpg 1200w, ../../assets/opt-solo-2424.jpg 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="Khaled Mohammed, Solo Founder" fetchpriority="high" decoding="async"></picture></div><div class="orbit" aria-hidden="true"><i class="tk tile"><img src="../../assets/logo-flutter.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk"><img src="../../assets/logo-xcode.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk"><img src="../../assets/logo-swiftui.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk tile"><img src="../../assets/logo-firebase.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk tile"><img src="../../assets/logo-github.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i></div>
+   <div class="portrait"><picture><source type="image/webp" srcset="../../assets/opt-solo-1200.webp 1200w, ../../assets/opt-solo-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw"><img src="../../assets/opt-solo-2424.jpg" srcset="../../assets/opt-solo-1200.jpg 1200w, ../../assets/opt-solo-2424.jpg 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="Khaled Mohammed, Solo Founder" fetchpriority="high" decoding="async"></picture></div><div class="orbit" aria-hidden="true"><i class="tk tile"><img src="../../assets/logo-flutter.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk"><img src="../../assets/logo-xcode.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk"><img src="../../assets/logo-swiftui.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk tile"><img src="../../assets/logo-firebase.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk tile"><img src="../../assets/logo-github.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i></div><div class="portrait fg" aria-hidden="true"><picture><img src="../../assets/hero-cut-2424.webp" srcset="../../assets/hero-cut-1200.webp 1200w, ../../assets/hero-cut-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="" decoding="async"></picture></div>
   </div>
  </section>
 
@@ -404,7 +406,7 @@ function frame(){raf=0;const y=scrollY,vh=innerHeight;
  const hide=y>lastY&&y>200&&!nav.contains(document.activeElement);if(hide!==navHid){navHid=hide;nav.classList.toggle('hid',hide)}lastY=y;
  if(RM.matches)return;
  const hp=Math.max(0,Math.min(1,y/(heroH*.8)));
- if(hp<1||intro.style.opacity!=='0'){intro.style.opacity=Math.max(0,1-hp*1.1).toFixed(3);por.style.transform='scale('+(1+hp*.08).toFixed(4)+')'}
+ if(hp<1||intro.style.opacity!=='0'){intro.style.opacity=Math.max(0,1-hp*1.1).toFixed(3);{const sc='scale('+(1+hp*.08).toFixed(4)+')';hero.querySelectorAll('.portrait').forEach(p=>p.style.transform=sc)}}
  for(const g of geo){const top=g.top-y;if(top>vh||top+g.h<0)continue;const k=Math.max(-1,Math.min(1,(top+g.h/2-vh/2)/vh));g.o.imgs.forEach((im,i)=>{im.style.transform='translate3d(0,'+Math.round(k*SP[i%3])+'px,0)'})}}
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
 if('IntersectionObserver' in window)document.querySelectorAll('.mq').forEach(m=>new IntersectionObserver(e=>m.classList.toggle('off',!e[0].isIntersecting)).observe(m));
@@ -416,7 +418,7 @@ measure();frame();
 </script>
 <script>
 /* hero photo resolves from big pixels into the sharp image */
-(function(){var por=document.querySelector('.portrait');if(!por||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(function(){var por=document.querySelector('.portrait'),fg=document.querySelector('.portrait.fg');function fgOn(){if(fg)fg.classList.add('on')}setTimeout(fgOn,2500);if(!por||matchMedia('(prefers-reduced-motion: reduce)').matches){fgOn();return}
 var img=por.querySelector('img'),cv=document.createElement('canvas'),ctx=cv.getContext('2d'),sm=document.createElement('canvas'),sx=sm.getContext('2d');
 cv.className='px';cv.setAttribute('aria-hidden','true');
 function go(){var W=por.offsetWidth,H=por.offsetHeight;if(!W||!H||!img.naturalWidth)return;
@@ -424,7 +426,7 @@ function go(){var W=por.offsetWidth,H=por.offsetHeight;if(!W||!H||!img.naturalWi
  var iw=img.naturalWidth,ih=img.naturalHeight,sc=Math.max(W/iw,H/ih),dw=iw*sc,dh=ih*sc,op=getComputedStyle(img).objectPosition.split(' ').map(function(v){return parseFloat(v)/100}),
  ox=(W-dw)*(isNaN(op[0])?.5:op[0]),oy=(H-dh)*(isNaN(op[1])?.5:op[1]),steps=[48,28,16,8,4],t0=0,D=500;
  function draw(b){var w=Math.ceil(W/b),h=Math.ceil(H/b);sm.width=w;sm.height=h;sx.drawImage(img,ox/b,oy/b,dw/b,dh/b);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,W,H);ctx.drawImage(sm,0,0,w,h,0,0,w*b,h*b)}
- function tick(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D);draw(steps[Math.min(steps.length-1,Math.floor(p*steps.length))]);if(p<1)requestAnimationFrame(tick);else{cv.classList.add('done');setTimeout(function(){cv.remove()},300)}}
+ function tick(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D);draw(steps[Math.min(steps.length-1,Math.floor(p*steps.length))]);if(p<1)requestAnimationFrame(tick);else{cv.classList.add('done');fgOn();setTimeout(function(){cv.remove()},300)}}
  draw(steps[0]);requestAnimationFrame(tick)}
 if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});
 })();
@@ -450,7 +452,7 @@ function place(ms){var g=geo();if(!g)return false;var done=true,rx=1.8*g.r,ry=(i
 function run(ms){if(!T0)T0=ms;if(!place(ms))requestAnimationFrame(run)}
 function start(){measure();ob.classList.add('on');addEventListener('resize',function(){measure();place(1e12)});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
- if(rm)place(0);else setTimeout(function(){requestAnimationFrame(run)},600)}
+ if(rm)place(0);else setTimeout(function(){requestAnimationFrame(run)},900)}
 if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start,{once:true})})();
 </script>
 <nav class="optbar" aria-label="Hero options"><span>Option</span><a href="../1/" aria-label="Option 1: iOS Developer">1</a><a href="../2/" aria-label="Option 2: Dev to Founder">2</a><a href="../3/" aria-current="page" aria-label="Option 3: Solo Founder">3</a><a href="../4/" aria-label="Option 4: Road to $100K">4</a></nav>
