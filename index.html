@@ -128,7 +128,7 @@ html.js .nav.hid{transform:translateY(-140%)}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(8,8,10,.82) 28%,rgba(8,8,10,.3) 50%,transparent 66%),linear-gradient(0deg,var(--bg) 0%,transparent 26%),linear-gradient(180deg,rgba(8,8,10,.55) 0%,transparent 16%)}
 @keyframes fadein{from{opacity:0;scale:1.06}}
 /* pixel reveal on the hero photo */
-.portrait .px{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;transition:opacity .6s ease}
+.portrait .px{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;transition:opacity .25s ease}
 .portrait .px.done{opacity:0}
 @media print{.portrait .px{display:none}}
 
@@ -387,9 +387,9 @@ cv.className='px';cv.setAttribute('aria-hidden','true');
 function go(){var W=por.offsetWidth,H=por.offsetHeight;if(!W||!H||!img.naturalWidth)return;
  por.appendChild(cv);cv.width=W;cv.height=H;
  var iw=img.naturalWidth,ih=img.naturalHeight,sc=Math.max(W/iw,H/ih),dw=iw*sc,dh=ih*sc,op=getComputedStyle(img).objectPosition.split(' ').map(function(v){return parseFloat(v)/100}),
- ox=(W-dw)*(isNaN(op[0])?.5:op[0]),oy=(H-dh)*(isNaN(op[1])?.5:op[1]),steps=[64,44,30,20,13,8,5,3],t0=0,D=1300;
+ ox=(W-dw)*(isNaN(op[0])?.5:op[0]),oy=(H-dh)*(isNaN(op[1])?.5:op[1]),steps=[48,28,16,8,4],t0=0,D=500;
  function draw(b){var w=Math.ceil(W/b),h=Math.ceil(H/b);sm.width=w;sm.height=h;sx.drawImage(img,ox/b,oy/b,dw/b,dh/b);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,W,H);ctx.drawImage(sm,0,0,w,h,0,0,w*b,h*b)}
- function tick(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D);draw(steps[Math.min(steps.length-1,Math.floor(p*steps.length))]);if(p<1)requestAnimationFrame(tick);else{cv.classList.add('done');setTimeout(function(){cv.remove()},700)}}
+ function tick(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D);draw(steps[Math.min(steps.length-1,Math.floor(p*steps.length))]);if(p<1)requestAnimationFrame(tick);else{cv.classList.add('done');setTimeout(function(){cv.remove()},300)}}
  draw(steps[0]);requestAnimationFrame(tick)}
 if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});
 })();
