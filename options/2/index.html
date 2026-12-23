@@ -133,15 +133,17 @@ html.js .nav.hid{transform:translateY(-140%)}
 .stage{--pop:.82}
 .portrait{opacity:var(--pop)}
 @container site (width < 820px){.stage{--pop:.85}.portrait picture,.portrait .px{--ps:.68;--po:62% 34%}.portrait{-webkit-mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%);mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%)}}
-/* tech logos orbiting out from behind the photo */
+/* photo edge masks */
 .portrait picture,.portrait .px{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 22%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 22%,#000 86%,transparent 100%);mask-composite:intersect}
-.orbit{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s ease}
-.orbit.on{opacity:1}
-.orbit .tk{position:absolute;left:0;top:0;display:grid;place-items:center;--c:clamp(42px,4cqi,58px);inline-size:var(--c);block-size:var(--c);border-radius:calc(var(--c)*.29);background:rgba(16,16,20,.72);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;will-change:transform,opacity}
-.orbit .tk img{display:block;inline-size:69%;block-size:69%}
-.orbit .tk.tile img{inline-size:59%;block-size:59%;border-radius:22%}
-@container site (width < 820px){.orbit .tk{--c:clamp(36px,10cqi,46px)}}
-@media print{.orbit{display:none}}
+.tools{position:absolute;left:0;top:0;z-index:3;display:flex;gap:var(--tg,12px);translate:-50% 0;transform:translate(var(--tx,72cqi),var(--ty,78%));pointer-events:none;visibility:hidden}
+.tools.on{visibility:visible}
+.tools .tk{--c:clamp(50px,4.2cqi,62px);display:grid;place-items:center;inline-size:var(--c);block-size:var(--c);border-radius:calc(var(--c)*.3);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 14px 30px -14px rgba(0,0,0,.7);opacity:0}
+.tools.on .tk{animation:tkin .7s var(--spring) both;animation-delay:calc(var(--i)*70ms)}
+.tools .tk img{display:block;inline-size:62%;block-size:62%}
+.tools .tk.tile img{inline-size:56%;block-size:56%;border-radius:22%}
+@keyframes tkin{from{opacity:0;translate:0 14px;scale:.9}to{opacity:1}}
+@container site (width < 820px){.tools{--tg:10px}.tools .tk{--c:46px}}
+@media print{.tools{display:none}}
 /* pixel reveal on the hero photo */
 .portrait .px{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;transition:opacity .25s ease}
 .portrait .px.done{opacity:0}
@@ -150,7 +152,7 @@ html.js .nav.hid{transform:translateY(-140%)}
 @media print{.portrait .px,.portrait.fg{display:none}}
 
 @container site (width < 820px){
-.stage{grid-area:stage;position:relative;inset:auto;z-index:0;margin:calc(-84px - env(safe-area-inset-top)) calc(-1 * var(--gut)) -22%;aspect-ratio:1/1}
+.stage{grid-area:stage;position:relative;inset:auto;z-index:0;margin:calc(-84px - env(safe-area-inset-top)) calc(-1 * var(--gut)) calc(-22% + 34px);aspect-ratio:1/1}
 .portrait{inline-size:100%}
 .portrait img{object-position:70% 30%}
 .stage::after{background:linear-gradient(0deg,var(--bg) 3%,rgba(8,8,10,.55) 24%,transparent 46%),linear-gradient(180deg,rgba(8,8,10,.5) 0%,transparent 18%)}
@@ -316,7 +318,7 @@ html.rvx .rv,html.rvx .rvg>*,html.rvx .rv mark,html.rvx .plates .plate{opacity:1
    <div class="acts"><a class="btn pri" href="#work">See my work</a><a class="btn sec" href="#contact">Get in touch</a></div>
   </div>
   <div class="stage">
-   <div class="portrait"><picture><source type="image/webp" srcset="../../assets/opt-dev-1200.webp 1200w, ../../assets/opt-dev-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw"><img src="../../assets/opt-dev-2424.jpg" srcset="../../assets/opt-dev-1200.jpg 1200w, ../../assets/opt-dev-2424.jpg 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="Khaled Mohammed, Dev to Founder" fetchpriority="high" decoding="async"></picture></div><div class="orbit" aria-hidden="true"><i class="tk tile"><img src="../../assets/logo-flutter.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk"><img src="../../assets/logo-xcode.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk"><img src="../../assets/logo-swiftui.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk tile"><img src="../../assets/logo-firebase.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk tile"><img src="../../assets/logo-github.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i></div><div class="portrait fg" aria-hidden="true"><picture><img src="../../assets/hero-cut-2424.webp" srcset="../../assets/hero-cut-1200.webp 1200w, ../../assets/hero-cut-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="" decoding="async"></picture></div>
+   <div class="portrait"><picture><source type="image/webp" srcset="../../assets/opt-dev-1200.webp 1200w, ../../assets/opt-dev-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw"><img src="../../assets/opt-dev-2424.jpg" srcset="../../assets/opt-dev-1200.jpg 1200w, ../../assets/opt-dev-2424.jpg 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="Khaled Mohammed, Dev to Founder" fetchpriority="high" decoding="async"></picture></div><div class="portrait fg" aria-hidden="true"><picture><img src="../../assets/hero-cut-2424.webp" srcset="../../assets/hero-cut-1200.webp 1200w, ../../assets/hero-cut-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="" decoding="async"></picture></div><div class="tools" aria-hidden="true"><i class="tk tile" style="--i:0"><img src="../../assets/logo-flutter.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk" style="--i:1"><img src="../../assets/logo-xcode.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk" style="--i:2"><img src="../../assets/logo-swiftui.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk tile" style="--i:3"><img src="../../assets/logo-firebase.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk tile" style="--i:4"><img src="../../assets/logo-github.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i></div>
   </div>
  </section>
 
@@ -431,27 +433,17 @@ if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once
 })();
 </script>
 <script>
-(function(){var st=document.querySelector('.stage'),ob=st&&st.querySelector('.orbit');if(!ob)return;
-var img=st.querySelector('.portrait img'),tk=[].slice.call(ob.children),n=tk.length,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,
-FX=.646,FY=.47,HR=.075,E=450,D=1500,T0=0,sz=[],R=Math.PI/180;
-function geo(){var r=img.getBoundingClientRect(),s=st.getBoundingClientRect();if(!r.width||!img.naturalWidth)return null;
- var p=getComputedStyle(img).objectPosition.split(' '),px=parseFloat(p[0])/100,py=parseFloat(p[1]||'50')/100,
- k=Math.max(r.width/img.naturalWidth,r.height/img.naturalHeight),dw=img.naturalWidth*k,dh=img.naturalHeight*k;
- return {x:r.left-s.left+(r.width-dw)*px+FX*dw,y:r.top-s.top+(r.height-dh)*py+FY*dh,r:HR*dw}}
-function measure(){sz=tk.map(function(e){return [e.offsetWidth,e.offsetHeight]})}
-function fin(i){return n>1?180-180*i/(n-1):90}
-function place(ms){var g=geo();if(!g)return false;var done=true,rx=1.8*g.r,ry=(innerWidth<820?1.6:1.65)*g.r;
- var t=rm?1e9:ms-T0,p1=Math.min(1,Math.max(0,t/E)),p2=Math.min(1,Math.max(0,(t-E)/D));if(p2<1)done=false;
- var k1=1-Math.pow(1-p1,3),k2=p2<.5?4*p2*p2*p2:1-Math.pow(-2*p2+2,3)/2;
- var cy0=g.y-.15*g.r,by=g.y+1.35*g.r,ccy=by+(cy0-by)*k2;
- for(var i=0;i<n;i++){var e=tk[i],a=(fin(i)-180*(1-k2))*R,rr=k2,
-  x=g.x+rx*rr*Math.cos(a),y=ccy-ry*rr*Math.sin(a),o=k1,c=.45+.15*k1+.4*k2;
-  var W=st.clientWidth,h=sz[i][0]/2+10;x=Math.min(Math.max(x,h),W-h);e.style.opacity=o.toFixed(3);e.style.transform='translate('+(x-sz[i][0]/2).toFixed(1)+'px,'+(y-sz[i][1]/2).toFixed(1)+'px) scale('+c.toFixed(3)+')'}
- return done}
-function run(ms){if(!T0)T0=ms;if(!place(ms))requestAnimationFrame(run)}
-function start(){measure();ob.classList.add('on');addEventListener('resize',function(){measure();place(1e12)});
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
- if(rm)place(0);else requestAnimationFrame(run)}
+/* tool logos: one row of glass cards under the photo, centred on the face */
+(function(){var st=document.querySelector('.stage'),row=st&&st.querySelector('.tools');if(!row)return;
+var img=st.querySelector('.portrait img'),pic=st.querySelector('.portrait picture'),FX=.646;
+function place(){var r=img.getBoundingClientRect(),s=st.getBoundingClientRect();if(!r.width||!img.naturalWidth)return;
+ var p=getComputedStyle(img).objectPosition.split(' '),px=parseFloat(p[0])/100,
+ k=Math.max(r.width/img.naturalWidth,r.height/img.naturalHeight),dw=img.naturalWidth*k,
+ x=r.left-s.left+(r.width-dw)*px+FX*dw,W=row.offsetWidth,ph=innerWidth<820,
+ y=r.bottom-s.top-r.height*(ph?.085:.1);
+ x=Math.min(Math.max(x,W/2+16),st.clientWidth-W/2-16);
+ row.style.setProperty('--tx',x.toFixed(1)+'px');row.style.setProperty('--ty',y.toFixed(1)+'px')}
+function start(){place();row.classList.add('on');addEventListener('resize',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place)}
 if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start,{once:true})})();
 </script>
 <nav class="optbar" aria-label="Hero options"><span>Option</span><a href="../1/" aria-label="Option 1: iOS Developer">1</a><a href="../2/" aria-current="page" aria-label="Option 2: Dev to Founder">2</a><a href="../3/" aria-label="Option 3: Solo Founder">3</a><a href="../4/" aria-label="Option 4: Road to $100K">4</a></nav>
