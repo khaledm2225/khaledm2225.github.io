@@ -131,23 +131,23 @@ html.js .nav.hid{transform:translateY(-140%)}
 .portrait picture,.portrait .px{scale:var(--ps,.64);transform-origin:var(--po,88% 44%)}
 .stage{--pop:.82}
 .portrait{opacity:var(--pop)}
-@container site (width < 820px){.stage{--pop:.85}.portrait picture,.portrait .px{--ps:.68;--po:62% 34%}.portrait{-webkit-mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%);mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%)}}
+@container site (width < 820px){.stage{--pop:.85}.portrait picture,.portrait .px{--ps:.68;--po:50% 34%}.portrait{-webkit-mask:radial-gradient(ellipse 46% 52% at 50% 40%,#000 58%,transparent 100%);mask:radial-gradient(ellipse 46% 52% at 50% 40%,#000 58%,transparent 100%)}}
 /* photo edge masks */
 .portrait picture,.portrait .px{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 22%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 22%,#000 86%,transparent 100%);mask-composite:intersect}
-.tools{position:absolute;left:0;top:0;z-index:3;display:flex;gap:var(--tg,12px);translate:-50% 0;transform:translate(var(--tx,72cqi),var(--ty,78%));pointer-events:none;visibility:hidden}
+.tools{position:absolute;left:0;top:0;z-index:3;display:flex;gap:var(--tg,clamp(8px,.8cqi,12px));translate:-50% 0;transform:translate(var(--tx,72cqi),var(--ty,78%));pointer-events:none;visibility:hidden}
 .tools.on{visibility:visible}
-.tools .tk{--c:clamp(50px,4.2cqi,62px);display:grid;place-items:center;inline-size:var(--c);block-size:var(--c);border-radius:calc(var(--c)*.3);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 14px 30px -14px rgba(0,0,0,.7);opacity:0}
+.tools .tk{--c:clamp(42px,3.9cqi,60px);display:grid;place-items:center;inline-size:var(--c);block-size:var(--c);border-radius:calc(var(--c)*.3);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 14px 30px -14px rgba(0,0,0,.7);opacity:0}
 .tools.on .tk{animation:tkin .7s var(--spring) both;animation-delay:calc(var(--i)*70ms)}
 .tools .tk img{display:block;inline-size:62%;block-size:62%}
 .tools .tk.tile img{inline-size:56%;block-size:56%;border-radius:22%}
 @keyframes tkin{from{opacity:0;translate:0 14px;scale:.9}to{opacity:1}}
-@container site (width < 820px){.tools{--tg:10px}.tools .tk{--c:46px}}
+@container site (width < 820px){.tools{--tg:8px}.tools .tk{--c:min(46px,calc((100cqi - 80px) / 7))}}
 @media print{.tools{display:none}}
 /* pixel reveal on the hero photo */
 .portrait .px{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;transition:opacity .25s ease}
 .portrait .px.done{opacity:0}
 .portrait.fg{z-index:2;opacity:1}.portrait.fg .px{filter:brightness(var(--pop,.82))}.portrait.fg::before{content:none}.portrait.fg img{filter:brightness(var(--pop,.82))}
-@container site (width < 820px){.portrait.fg{-webkit-mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%),linear-gradient(0deg,transparent 0,transparent 26%,#000 48%);-webkit-mask-composite:source-in;mask:radial-gradient(ellipse 46% 52% at 60% 40%,#000 58%,transparent 100%),linear-gradient(0deg,transparent 0,transparent 26%,#000 48%);mask-composite:intersect}}
+@container site (width < 820px){.portrait.fg{-webkit-mask:radial-gradient(ellipse 46% 52% at 50% 40%,#000 58%,transparent 100%),linear-gradient(0deg,transparent 0,transparent 26%,#000 48%);-webkit-mask-composite:source-in;mask:radial-gradient(ellipse 46% 52% at 50% 40%,#000 58%,transparent 100%),linear-gradient(0deg,transparent 0,transparent 26%,#000 48%);mask-composite:intersect}}
 @media print{.portrait .px,.portrait.fg{display:none}}
 
 @container site (width < 820px){
@@ -289,7 +289,7 @@ html.rvx .rv,html.rvx .rvg>*,html.rvx .rv mark,html.rvx .plates .plate{opacity:1
 @media (prefers-reduced-motion:reduce){.mq{overflow-x:auto;padding-inline:var(--gut)}.mq::before,.mq::after{content:none}.mq-set[aria-hidden]{display:none}}
 @media print{body::before,body::after,.nav,.stage{display:none}body{background:#fff;color:#000}}
 .portrait img{object-position:61% 30%}
-@container site (width < 820px){.portrait img{object-position:66% 30%}}
+@container site (width < 820px){.portrait img{object-position:73.9% 30%}}
 </style>
 </head>
 <body>
@@ -310,7 +310,7 @@ html.rvx .rv,html.rvx .rvg>*,html.rvx .rv mark,html.rvx .plates .plate{opacity:1
    <div class="acts"><a class="btn pri" href="#work">See my work</a><a class="btn sec" href="#contact">Get in touch</a></div>
   </div>
   <div class="stage">
-   <div class="portrait"><picture><source type="image/webp" srcset="assets/opt-senior-1200.webp 1200w, assets/opt-senior-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw"><img src="assets/opt-senior-2424.jpg" srcset="assets/opt-senior-1200.jpg 1200w, assets/opt-senior-2424.jpg 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="Portrait of Khaled Mohammed" fetchpriority="high" decoding="async"></picture></div><div class="portrait fg" aria-hidden="true"><picture><img src="assets/hero-cut-2424.webp" srcset="assets/hero-cut-1200.webp 1200w, assets/hero-cut-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="" decoding="async"></picture></div><div class="tools" aria-hidden="true"><i class="tk tile" style="--i:0"><img src="assets/logo-flutter.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk" style="--i:1"><img src="assets/logo-xcode.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk" style="--i:2"><img src="assets/logo-swiftui.png" alt="" width="192" height="192" decoding="async" fetchpriority="low"></i><i class="tk tile" style="--i:3"><img src="assets/logo-firebase.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i><i class="tk tile" style="--i:4"><img src="assets/logo-github.png" alt="" width="400" height="400" decoding="async" fetchpriority="low"></i></div>
+   <div class="portrait"><picture><source type="image/webp" srcset="assets/opt-senior-1200.webp 1200w, assets/opt-senior-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw"><img src="assets/opt-senior-2424.jpg" srcset="assets/opt-senior-1200.jpg 1200w, assets/opt-senior-2424.jpg 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="Portrait of Khaled Mohammed" fetchpriority="high" decoding="async"></picture></div><div class="portrait fg" aria-hidden="true"><picture><img src="assets/hero-cut-2424.webp" srcset="assets/hero-cut-1200.webp 1200w, assets/hero-cut-2424.webp 2424w" sizes="(max-width: 820px) 320vw, 100vw" width="2424" height="941" alt="" decoding="async"></picture></div><div class="tools" role="list" aria-label="Tools I build with"><i role="listitem" class="tk tile" style="--i:0" title="Firebase"><img src="assets/logo-firebase.png" alt="Firebase" width="400" height="400" decoding="async" fetchpriority="low"></i><i role="listitem" class="tk" style="--i:1" title="Google ADK"><img src="assets/logo-adk.png" alt="Google ADK" width="512" height="512" decoding="async" fetchpriority="low"></i><i role="listitem" class="tk" style="--i:2" title="Xcode"><img src="assets/logo-xcode.png" alt="Xcode" width="192" height="192" decoding="async" fetchpriority="low"></i><i role="listitem" class="tk" style="--i:3" title="SwiftUI"><img src="assets/logo-swiftui.png" alt="SwiftUI" width="192" height="192" decoding="async" fetchpriority="low"></i><i role="listitem" class="tk" style="--i:4" title="Claude Managed Agents"><img src="assets/logo-claude.svg" alt="Claude Managed Agents" width="248" height="248" decoding="async" fetchpriority="low"></i><i role="listitem" class="tk tile" style="--i:5" title="Flutter"><img src="assets/logo-flutter.png" alt="Flutter" width="400" height="400" decoding="async" fetchpriority="low"></i><i role="listitem" class="tk tile" style="--i:6" title="GitHub"><img src="assets/logo-github.png" alt="GitHub" width="400" height="400" decoding="async" fetchpriority="low"></i></div>
   </div>
  </section>
 
