@@ -212,6 +212,7 @@ html.js .plates .plate:nth-child(2){transition-delay:.6s}
 /* more apps */
 .more{padding:clamp(24px,4cqi,48px) var(--gut) clamp(32px,5cqi,64px);border-block-start:1px solid var(--line)}
 .more h3{font:600 clamp(22px,2.4cqi,30px)/1.2 var(--display);letter-spacing:-.02em;margin-block-end:8px}
+.more .os{margin-block-start:clamp(28px,3cqi,44px)}
 .more ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:clamp(16px,3cqi,40px)}
 .more li{display:flex;gap:14px;align-items:flex-start;padding-block:22px;border-block-end:1px solid #232326}
 .more img{inline-size:52px;block-size:52px;flex:none;border-radius:12px}
@@ -287,9 +288,38 @@ html.rvx .rv,html.rvx .rvg>*,html.rvx .rv mark,html.rvx .plates .plate{opacity:1
 .card ul{display:flex;flex-wrap:wrap;gap:8px}
 .card li{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font:500 14px var(--display);color:#fff}
 @media (prefers-reduced-motion:reduce){.mq{overflow-x:auto;padding-inline:var(--gut)}.mq::before,.mq::after{content:none}.mq-set[aria-hidden]{display:none}}
-@media print{body::before,body::after,.nav,.stage{display:none}body{background:#fff;color:#000}}
 .portrait img{object-position:61% 30%}
 @container site (width < 820px){.portrait img{object-position:73.9% 30%}}
+/* print and Save as PDF: show everything, dark text on white */
+@page{margin:12mm}
+@media print{
+:root{color-scheme:light;--bg:#fff;--cream:#111;--ink:#111;--ink2:#333;--ink3:#555;--line:#ccc}
+html,body{background:#fff;color:#111}
+body::before,body::after,.nav,.stage,.skip,.blur,.glow,.plate .go,.mq-set[aria-hidden]{display:none!important}
+html.js .rv,html.js .rvg>*,html.js .rv mark,html.js .plates .plate,.intro{opacity:1!important;translate:none!important;scale:none!important;clip-path:none!important}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.site{--sec:28px}
+.hero{min-block-size:auto;padding-block:0 28px;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro"}
+.hero .tag{max-inline-size:none}
+.gl,.plate.gl,.card{background:none;box-shadow:none;border-color:#ccc}
+.hstats div+div,.exp li,.exp li:last-child,.more li,.storehd.gp{border-color:#ccc}
+.hstats dd,.exp b,.txt p,.txt dd,.plate b,.plate span,.card h3,.card li,a:hover{color:#111}
+.card li,.btn.sec{border-color:#999;color:#111}
+.btn.pri{background:none;border:1px solid #111;color:#111}
+mark{color:#fff;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+mark.y{color:#111}
+.gpb,.txt ul.pts li::before,.intro .eyebrow::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ch{padding-block:28px}
+.shots{padding-block:0}
+.shots img{inline-size:22%;margin-block-start:0!important;box-shadow:none;transform:none!important}
+.mq{overflow:visible;padding-inline:var(--gut)}
+.mq::before,.mq::after{content:none}
+.mq-track,.mq-set{display:block;inline-size:auto;padding:0}
+.mq-track{transform:none!important}
+.card{inline-size:auto;contain:none;padding:14px 16px;margin-block-end:12px}
+.shots,.txt dl,.plate,.card,.exp li,.stack dl>div,.more li,.end{break-inside:avoid}
+h2,h3,.eyebrow,.storehd{break-after:avoid}
+}
 </style>
 </head>
 <body>
@@ -337,6 +367,10 @@ html.rvx .rv,html.rvx .rvg>*,html.rvx .rv mark,html.rvx .plates .plate{opacity:1
    <h3 class="rv">More on the App Store</h3>
    <ul class="rvg">
     <li><img src="assets/teachers-bag-128.png" alt="" width="52" height="52" loading="lazy"><p><b><a href="https://apps.apple.com/app/id6474667396" rel="noopener">Teacher's Bag</a></b><span>Runs a teacher's school day: timetable, records, grading and reminders. Rated 5.0.</span><small>Kuwait</small></p></li>
+   </ul>
+   <h3 class="rv os">Open source</h3>
+   <ul class="rvg">
+    <li><img src="assets/saymode-128.png" alt="" width="52" height="52" loading="lazy"><p><b><a href="https://github.com/khaledm2225/saymode-ios-firebase-hackathon" rel="noopener">saymode</a></b><span>An AI language tutor for iPhone. Apple's on-device model answers first, Gemini is the fallback. SwiftUI, Swift 6, Clean Architecture, 286 unit tests.</span><small>Code on GitHub</small></p></li>
    </ul>
    <p class="nda rv">Client code stays private under NDA. I'm happy to walk you through the architecture, the trade-offs and the decisions behind any of these apps.</p>
   </div>
@@ -388,8 +422,8 @@ window.__rv=1;
 const els=document.querySelectorAll('.rv,.rvg');
 if('IntersectionObserver' in window){const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.12});els.forEach(el=>rv.observe(el))}else els.forEach(el=>el.classList.add('in'));
 /* hero numbers count up once on load */
-if(!RM.matches){const dds=[...document.querySelectorAll('.hstats dd')].map(d=>({d,n:+d.textContent})).filter(o=>o.n>0);const t0=performance.now()+450,D=1300;
- const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-p,3);dds.forEach(o=>{o.d.textContent=Math.round(o.n*e)});if(p<1)requestAnimationFrame(step)};dds.forEach(o=>o.d.textContent='0');requestAnimationFrame(step)}
+if(!RM.matches){const dds=[...document.querySelectorAll('.hstats dd')].map(d=>({d,n:+d.textContent})).filter(o=>o.n>0);const t0=performance.now()+450,D=1300;let pr=0;addEventListener('beforeprint',()=>{pr=1;dds.forEach(o=>o.d.textContent=o.n)});
+ const step=t=>{if(pr)return;const p=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-p,3);dds.forEach(o=>{o.d.textContent=Math.round(o.n*e)});if(p<1)requestAnimationFrame(step)};dds.forEach(o=>o.d.textContent='0');requestAnimationFrame(step)}
 /* hero fade and chapter parallax: positions measured once, then only transforms and opacity per frame */
 const hero=document.getElementById('top'),intro=hero.querySelector('.intro'),por=hero.querySelector('.portrait'),nav=document.getElementById('nav');
 const SP=[-20,-40,-10],shots=[...document.querySelectorAll('.shots')].map(s=>({s,imgs:[...s.querySelectorAll('img.shot')]}));
